@@ -1,0 +1,20 @@
+[package]
+name = "bevy_colony"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = "0.20"
+
+# Enable a small amount of optimization for our own code in debug builds.
+[profile.dev]
+opt-level = 1
+
+# Fully optimize dependencies (including Bevy) in debug builds:
+# slower first compile, much faster game at runtime.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
